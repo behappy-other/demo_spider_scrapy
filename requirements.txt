@@ -1,0 +1,15 @@
+scrapy>=2.5.0
+itemadapter>=0.3.0
+twisted>=21.7.0
+lxml>=4.6.0
+cssselect>=1.1.0
+w3lib>=1.21.0
+parsel>=1.6.0
+PyDispatcher>=2.0.5
+service-identity>=18.1.0
+zope.interface>=5.1.0
+itemloaders>=1.0.4
+jmespath>=0.10.0
+cryptography>=3.4.8
+pyOpenSSL>=20.0.1
+pymysql>=1.1.1
