@@ -19,7 +19,7 @@ def check_dependencies():
 
     try:
         import scrapy
-        print(f"✅ Scrapy已安装，版本: {scrapy.__version__}")
+        print(f"✅ Scrapy已安装，版本: {scrapy.version_info}")
     except ImportError:
         print("📦 正在安装Scrapy...")
         subprocess.run([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"],
