@@ -94,7 +94,9 @@ FEED_EXPORT_ENCODING = "utf-8"
 # MongoDB数据库的URL
 MONGO_URL = 'mongodb://127.0.0.1:27017'
 # REDIS数据链接
-REDIS_URL = ' redis://127.0.0.1:6379/0'
+# rediss://:password@yourhost:6379/0
+# redis://localhost:6379/0
+REDIS_URL = 'redis://localhost:6379/0'
 # 去重容器类: 用于把已爬指纹存储到基于Redis的set集合中
 DUPEFILTER_CLASS = "scrapy_redis.dupefilter.RFPDupeFilter"
 # 调度器: 用于把待爬请求存储到基于Redis的队列
