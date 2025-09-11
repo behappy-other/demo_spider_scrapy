@@ -27,7 +27,7 @@ class CategoryPipeline:
         """
         if isinstance(spider, JdCategorySpider):
             spider.logger.info("CategoryPipeline opened")
-            self.client = MongoClient()
+            self.client = MongoClient(MONGO_URL)
             self.collection = self.client["jd"]["category"]
 
     def process_item(self, item, spider):
