@@ -22,7 +22,7 @@ class JdProductSpider(RedisSpider):
         :param data:
         :return:
         """
-        # 吧redis中读到的分类信息，转换为字段
+        # 把redis中读到的分类信息，转换为字段
         category = pickle.loads(data)
         return scrapy.Request(category['s_category_url'], self.parse, meta={'category': category})
 

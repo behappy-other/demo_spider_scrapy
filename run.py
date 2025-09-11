@@ -51,7 +51,7 @@ def main():
     # 检查依赖
     check_dependencies()
     # 运行爬虫
-    run_spider("jd_category")
+    run_spider("jd_product")
 
 
 
