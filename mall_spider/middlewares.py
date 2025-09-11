@@ -114,21 +114,20 @@ class ProxyMiddleware(object):
         request.meta['dont_redirect'] = True
         return None
 
+    def process_exception(self, request, exception, spider):
+        if isinstance(exception, self.EXCEPTIONS_TO_RETRY):
+            # 获取代理IP
+            proxy = request.meta['proxy']
+            # 提取IP地址
+            ip = re.findall('https://(.+):\d+', proxy)[0]
 
-def process_exception(self, request, exception, spider):
-    if isinstance(exception, self.EXCEPTIONS_TO_RETRY):
-        # 获取代理IP
-        proxy = request.meta['proxy']
-        # 提取IP地址
-        ip = re.findall('https://(.+):\d+', proxy)[0]
+            params = {
+                'ip': ip,
+                'domain': 'jd.com'
+            }
 
-        params = {
-            'ip': ip,
-            'domain': 'jd.com'
-        }
-
-        requests.get('http://localhost:6868/disable_domain', params=params)
-        # 构建请求返回
-        req = request.copy()
-        req.dont_filter = True
-        return req
+            requests.get('http://localhost:6868/disable_domain', params=params)
+            # 构建请求返回
+            req = request.copy()
+            req.dont_filter = True
+            return req

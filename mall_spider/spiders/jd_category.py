@@ -12,7 +12,6 @@ class JdCategorySpider(scrapy.Spider):
     start_urls = ["https://dc.3.cn/category/get"]
 
     def parse(self, response):
-        pass
         """解析京东商品分类数据"""
         result = json.loads(response.body.decode("GBK"))
         if not result or "data" not in result:
