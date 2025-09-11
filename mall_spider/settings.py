@@ -49,8 +49,8 @@ DOWNLOAD_DELAY = 1
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
 DOWNLOADER_MIDDLEWARES = {
    # "mall_spider.middlewares.MallSpiderDownloaderMiddleware": 543,
-    'mall_spider.middlewares.RandomUserAgent': 500,
-    'mall_spider.middlewares.ProxyMiddleware': 543,
+   # 'mall_spider.middlewares.RandomUserAgent': 500,
+   # 'mall_spider.middlewares.ProxyMiddleware': 543,
 }
 
 # Enable or disable extensions
@@ -92,7 +92,9 @@ ITEM_PIPELINES = {
 FEED_EXPORT_ENCODING = "utf-8"
 
 # MongoDB数据库的URL
-MONGO_URL = 'mongodb://127.0.0.1:27017'
+# mongodb://admin:secret@127.0.0.1:27017/
+# mongodb://mongo1:27017,mongo2:27017/?replicaSet=rs0
+MONGO_URL = 'mongodb://root:root@127.0.0.1:27017'
 # REDIS数据链接
 # rediss://:password@yourhost:6379/0
 # redis://localhost:6379/0

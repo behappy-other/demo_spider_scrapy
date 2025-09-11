@@ -23,25 +23,24 @@ class JdCategorySpider(scrapy.Spider):
             b_category = data['s'][0]
             # 大分类
             b_category_info = b_category['n']
-            category.b_category_name, category.b_category_url = self.get_category_name_url(b_category_info)
+            category["b_category_name"], category["b_category_url"] = self.get_category_name_url(b_category_info)
 
             # 中分类
             m_category_s = b_category['s']
             for m_category in m_category_s:
                 # 中分类信息
                 m_category_info = m_category['n']
-                category.m_category_name, category.m_category_url = self.get_category_name_url(m_category_info)
+                category["m_category_name"], category["m_category_url"] = self.get_category_name_url(m_category_info)
 
                 # 小分类
                 s_category_s = m_category['s']
                 for s_category in s_category_s:
                     # 小分类信息
                     s_category_info = s_category['n']
-                    category.s_category_name, category.s_category_url = self.get_category_name_url(s_category_info)
+                    category["s_category_name"], category["s_category_url"] = self.get_category_name_url(s_category_info)
 
                     # 返回分类数据
                     yield category
-            pass
 
     def get_category_name_url(self, category_info: str) -> tuple[str, str]:
         """
