@@ -16,6 +16,16 @@ class JdProductSpider(RedisSpider):
     # start_urls/redis key
     redis_key = 'jd_product:start_category'
 
+    def make_request_from_data(self, data):
+        """
+        把重写start_requests 改为 重写 make_request_from_data
+        :param data:
+        :return:
+        """
+        # 吧redis中读到的分类信息，转换为字段
+        category = pickle.loads(data)
+        return scrapy.Request(category['s_category_url'], self.parse, meta={'category': category})
+
     def parse(self, response):
         # 获取类别信息
         category = response.meta['category']
@@ -118,13 +128,3 @@ class JdProductSpider(RedisSpider):
         item['product_price'] = json.loads(response.text)[0]['p']
         # print(item)
         yield item
-
-    def make_request_from_data(self, data):
-        """
-        把重写start_requests 改为 重写 make_request_from_data
-        :param data:
-        :return:
-        """
-        # 吧redis中读到的分类信息，转换为字段
-        category = pickle.loads(data)
-        return scrapy.Request(category['s_category_url'], self.parse, meta={'category': category})
