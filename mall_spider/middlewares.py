@@ -73,11 +73,11 @@ class RandomUserAgent(object):
 
 
 """
-9.2. 实现代理IP中间件
+代理IP中间件
 步骤:
     在middlewares.py中, 实现ProxyMiddleware类
     实现process_request方法
-    从代理池中获取一个随机的代理IP
+    从代理池中获取一个随机的代理IP
     设置给request.meta['proxy']
 """
 from twisted.internet import defer

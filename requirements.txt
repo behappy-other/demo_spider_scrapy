@@ -40,3 +40,4 @@ pymongo==4.13.2
 redis==6.2.0
 scrapy-redis==0.9.1
 jsonpath==0.82.2
+selenium==4.35.0
