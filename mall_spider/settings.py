@@ -107,3 +107,6 @@ SCHEDULER = "scrapy_redis.scheduler.Scheduler"
 # 如果是True, 当程序结束的时候, 会保留Redis中已爬指纹和待爬的请求
 # 如果是False, 当程序结束的时候, 会清空Redis中已爬指纹和待爬的请求
 SCHEDULER_PERSIST = True
+
+# selenium hub
+SELENIUM_HUB = "./mall_spider/conf/chromedriver"

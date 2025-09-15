@@ -66,11 +66,11 @@ class ProductPipeline(object):
     def process_item(self, item, spider):
         if isinstance(spider, JdProductSpider):
             # 把数据插入到mongo中
-            self.category.insert_one(dict(item))
-
+            self.category.insert_one(ItemAdapter(item).asdict())
         return item
 
     def close_spider(self, spider):
         """关闭"""
         if isinstance(spider, JdProductSpider):
             self.client.close()
+            spider.logger.info("ProductPipeline closed")

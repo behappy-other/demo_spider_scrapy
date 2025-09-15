@@ -51,6 +51,9 @@ USER_AGENTS = [
 ]
 
 
+"""
+随机User-Agent中间件
+"""
 class RandomUserAgent(object):
 
     @classmethod
@@ -88,6 +91,9 @@ from twisted.web.client import ResponseFailed
 from scrapy.core.downloader.handlers.http11 import TunnelError
 
 
+"""
+随机代理IP中间件
+"""
 class ProxyMiddleware(object):
     EXCEPTIONS_TO_RETRY = (defer.TimeoutError, TimeoutError, DNSLookupError,
                            ConnectionRefusedError, ConnectionDone, ConnectError,
